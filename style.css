@@ -3,6 +3,10 @@
     box-sizing: content-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -94,6 +98,30 @@ body {
             margin: auto;
         }
 
+/* Topic Transitions */ 
+.topic-link {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.35rem 0.65rem;
+}
+
+.topic-link.is-selected {
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.topic-panel {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.topic-panel.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+        
 /* CONTENT CARDS */
         .card {
             background: white;
@@ -101,8 +129,7 @@ body {
             padding: 35px;
             margin-bottom: 30px;
             border-left: 6px solid #168b9c;
-          
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.07);
         }
 
         /* Heading 1 for Cards */
@@ -133,8 +160,8 @@ body {
             width: 100%;
             height: auto;
             object-fit: cover;
-            border-radius: 8px;
-            margin: 25px 0;
+            border-radius: 50px;
+            margin: 10px 0;
         }
 
         /* FOOTER */
